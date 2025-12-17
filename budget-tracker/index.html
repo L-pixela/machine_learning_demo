@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container my-5">
+    <h1 class="text-center mb-4">Budget Tracker</h1>
+
+    <div class="card p-4 mb-4">
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="flexRadioDefault" id="income" />
+        <label class="form-check-label" for="income">Income</label>
+      </div>
+
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="radio" name="flexRadioDefault" id="expense" checked />
+        <label class="form-check-label" for="expense">Expense</label>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Amount</label>
+        <input type="number" id="amount" class="form-control" />
+      </div>
+
+      <div class="mb-3" id="categoryWrapper">
+        <label class="form-label">Category</label>
+        <select id="category" class="form-select">
+          <option value=""></option>
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Entertainment</option>
+          <option>Utilities</option>
+          <option>Shopping</option>
+          <option>Health</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <input type="text" id="description" class="form-control" />
+      </div>
+
+      <button id="addTransaction" class="btn btn-primary w-100">
+        Add Transaction
+      </button>
+    </div>
+
+    <div class="card p-3 mb-4">
+      <div class="row">
+        <div class="col">Balance</div>
+        <div class="col text-end" id="totalBalance">$0.00</div>
+      </div>
+      <div class="row mt-2">
+        <div class="col">Income</div>
+        <div class="col text-end" id="totalIncome">$0.00</div>
+      </div>
+      <div class="row mt-2">
+        <div class="col">Expense</div>
+        <div class="col text-end" id="totalExpense">$0.00</div>
+      </div>
+    </div>
+
+    <h3 class="mb-3">Transactions</h3>
+    <ul id="transactions" class="list-group"></ul>
+    <h1 class="text-center mb-4">Dashboard</h1>
+    <h3 class="mb-3">Forecast</h3>
+    <div class="card p-3 mb-4">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="mb-0">Predicted Next Month Expense:</p>
+        </div>
+        <div class="col-md-6 text-end">
+          <h4 id="forecastValue" class="text-primary mb-0">--</h4>
+        </div>
+      </div>
+      <div class="d-flex gap-2 mt-3">
+        <button id="predictArimaBtn" class="btn btn-primary flex-grow-1">Forecast (ARIMA)</button>
+        <button id="predictProphetBtn" class="btn btn-outline-primary flex-grow-1">Forecast (Prophet)</button>
+      </div>
+    </div>
+    <h3 class="mb-3">Anomaly Detection</h3>
+    <div class="card p-3 mb-4">
+      <div class="mb-3">
+        <label class="form-label">Transaction Amount</label>
+        <input type="number" id="anomalyAmount" class="form-control" placeholder="Enter amount to check" />
+      </div>
+      <div class="mb-3">
+        <h5 id="anomalyResult" class="mb-0"></h5>
+      </div>
+      <button id="detectAnomalyBtn" class="btn btn-outline-danger w-100">Detect Anomaly</button>
+    </div>
+    <h3 class="mb-3">Chart Categories</h3>
+    <div class="card p-3 mb-4"></div>
+    <h3 class="mb-3">Expense Categories</h3>
+    <div class="card p-3 mb-4">
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
